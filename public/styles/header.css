@@ -1,0 +1,107 @@
+header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px;
+}
+
+.header-nav{
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.header-nav > ul{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.header-nav li{
+    list-style: none;
+}
+
+li a{
+    text-decoration: none;
+    color: var(--text);
+}
+
+.theme-btn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.theme-btn:active{
+    background-color: var(--border);
+}
+
+.cart-btn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.cart-btn:active{
+    background-color: var(--border);
+}
+
+.user-btn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.user-btn:active{
+    background-color: var(--border);
+}
+
+.user-img{
+    height: 25px;
+    width: 25px;
+}
+
+.btn-img{
+    height: 25px;
+    width: 25px;
+}
+
+/* Dropdown */
+
+.user-profile{
+    position: relative;
+}
+
+.dropdown{
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0%;
+    background-color: var(--card);
+    border: 2px solid var(--border);
+    padding: 5px;
+    z-index: 10;
+}
+
+.user-profile:hover .dropdown{
+    display: flex;
+    flex-direction: column;
+}

@@ -1,0 +1,46 @@
+@import url(./header.css);
+
+:root{
+    color-scheme: light;
+    --success: #2F9E5B;
+    --error: #D13F3F;
+    --bg: #FAFAF7;
+    --card: #FFFFFF;
+    --text: #1C2330;
+    --text-muted: #5E6878;
+    --border: #E2E4E9;
+    --primary: #0F766E;
+    --accent: #E8590C;
+    --on-accent: #0F1318;
+}
+
+:root[data-theme="dark"]{
+    color-scheme: dark;
+    --bg: #0F1318;
+    --card: #181D25;
+    --text: #E9ECF1;
+    --text-muted: #9BA5B5;
+    --border: #2A313C;
+    --primary: #2DB8A8;
+    --accent: #FF8A4C;
+
+    .reverse-img{
+        filter: invert(1);
+    }
+}
+
+*, *::before, *::after{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+img{
+    max-width: 100%;
+}

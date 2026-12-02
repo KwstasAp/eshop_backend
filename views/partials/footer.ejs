@@ -1,0 +1,10 @@
+
+
+<script src="/scripts/change-theme.js"></script>
+<% if (locals.scripts) { %>
+    <% scripts.forEach(script => { %>
+        <script src="<%= script %>"></script>
+    <% }); %>
+<% } %>
+</body>
+</html>
