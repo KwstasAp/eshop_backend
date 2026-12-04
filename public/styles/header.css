@@ -5,6 +5,10 @@ header{
     padding: 5px;
 }
 
+.logo{
+    color: var(--primary);
+}
+
 .header-nav{
     display: flex;
     gap: 5px;
