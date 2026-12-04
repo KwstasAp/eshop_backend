@@ -11,7 +11,7 @@ app.get("/", (req, res) =>{
     res.render("index.ejs");
 });
 
-app.get("/loginPage", (req, res) =>{
+app.get("/login-page", (req, res) =>{
     res.render("login.ejs");
 });
 app.listen(port, () =>{
