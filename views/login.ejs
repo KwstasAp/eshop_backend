@@ -1,19 +1,58 @@
 <%- include("./partials/header.ejs") %>
 
-<form action="/login" method="POST">
-    <label for="email">Email:</label>
-    <input type="text" name="email" placeholder="Enter your email...">
-    <label for="password">Password:</label>
-    <input type="password" placeholder="Enter your password...">
-    <button type="submit" id="login-btn" class="form-btn">Submit</button>
-</form>
-<form action="/register" method="POST">
-    <label for="fName">Fisrt Name:</label>
-    <input type="text" name="fName" placeholder="Enter your first name...">
-    <label for="lName">Last Name:</label>
-    <input type="text" name="lName" placeholder="Enter your last name...">
-    <input type="checkbox">
-    <button type="submit" id="register-btn" class="form-btn">Submit</button>
-</form>
+<div class="login-register-container">
+    <form action="/login" method="POST">
+        <label for="login-email">Email:</label>
+        <input type="email" name="email" id="login-email" placeholder="Enter your email..." required>
+        <label for="login-password">Password:</label>
+        <input type="password" name="password" id="login-password" placeholder="Enter your password..." required>
+        <div class="checkbox-form">
+            <input type="checkbox" id="remember" name="remember">
+            <label for="remember">Remember me?</label>
+        </div>
+        <button type="submit" id="login-btn" class="form-btn">Login</button>
+        <button type="button" id="forgot-password-btn">Forgot Password</button>
+    </form>
+    <form action="/register" method="POST">
+        <label for="fName">First Name:</label>
+        <input type="text" name="fName" id="fName" placeholder="Enter your first name..." required>
+        <label for="lName">Last Name:</label>
+        <input type="text" name="lName" id="lName" placeholder="Enter your last name..." required>
+        <label for="register-email">Email:</label>
+        <input type="email" name="email" id="register-email" placeholder="Enter your email..." required>
+        <label for="register-password">Password:</label>
+        <input type="password" name="password" id="register-password" placeholder="Enter your password..." required>
+        <div class="checkbox-form">
+            <input type="checkbox" name="notify" id="notify">
+            <label for="notify">Notify me when a product is on sale.</label>
+        </div>
+        <div class="checkbox-form">
+            <input type="checkbox" name="agreeTos" id="agreeTos" required>
+            <label for="agreeTos">I agree to the <a href="#" target="_blank">Terms of use</a>.</label>
+        </div>
+        <button type="submit" id="register-btn" class="form-btn">Register</button>
+    </form>
+    <div class="login-register-overlay">
+        <div class="overlay-register">
+            <p>New here?</p>
+            <button type="button" class="show-register-form-btn">Register.</button>
+        </div>
+        <div class="overlay-login">
+            <p>Already have an account?</p>
+            <button type="button" class="show-login-form-btn">Login.</button>
+        </div>
+    </div>
+    <dialog id="forgot-password-popup">
+        <button type="button" class="close-btn" aria-label="close">&times;</button>
+        <form action="/forgot-password" method="POST">
+            <label for="forgot-email">Email:</label>
+            <input type="email" name="email" id="forgot-email" placeholder="Enter your email..." required>
+            <% if (locals.forgotPasswordAnswer) { %>
+                <p><%= forgotPasswordAnswer %></p>
+            <% } %>
+            <button type="submit" id="forgot-password-send-email" class="form-btn">Send Email</button>
+        </form>
+    </dialog>
+</div>
 
 <%- include("./partials/footer.ejs") %>
