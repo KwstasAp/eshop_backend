@@ -1,7 +1,7 @@
 <%- include("./partials/header.ejs") %>
 
 <div class="login-register-container">
-    <form action="/login" method="POST">
+    <form action="/login" method="POST" class="login-form">
         <label for="login-email">Email:</label>
         <input type="email" name="email" id="login-email" placeholder="Enter your email..." required>
         <label for="login-password">Password:</label>
@@ -13,7 +13,7 @@
         <button type="submit" id="login-btn" class="form-btn">Login</button>
         <button type="button" id="forgot-password-btn">Forgot Password</button>
     </form>
-    <form action="/register" method="POST">
+    <form action="/register" method="POST" class="register-form">
         <label for="fName">First Name:</label>
         <input type="text" name="fName" id="fName" placeholder="Enter your first name..." required>
         <label for="lName">Last Name:</label>
@@ -43,7 +43,7 @@
         </div>
     </div>
     <dialog id="forgot-password-popup">
-        <button type="button" class="close-btn" aria-label="close">&times;</button>
+        <button type="button" id="close-forgot-popup" class="close-btn" aria-label="close">&times;</button>
         <form action="/forgot-password" method="POST">
             <label for="forgot-email">Email:</label>
             <input type="email" name="email" id="forgot-email" placeholder="Enter your email..." required>
@@ -54,5 +54,6 @@
         </form>
     </dialog>
 </div>
+<script src="/scripts/login-overlay.js" defer></script>
 
 <%- include("./partials/footer.ejs") %>
